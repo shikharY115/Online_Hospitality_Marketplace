@@ -1,0 +1,188 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<style>
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.category {
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fff;
+}
+
+.category:hover {
+  border-color: #000;
+  background: #f7f7f7;
+}
+
+.category input {
+  display: none;
+}
+
+.category .icon {
+  font-size: 1.6rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.category .text {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #222;
+}
+
+.category input:checked + .icon,
+.category input:checked + .icon + .text {
+  color: #000;
+}
+
+.category input:checked ~ .text {
+  font-weight: 600;
+}
+
+.category input:checked ~ .icon {
+  transform: scale(1.05);
+}
+
+.category input:checked ~ .icon,
+.category input:checked ~ .text {
+  color: #000;
+}
+
+.category input:checked ~ .icon,
+.category input:checked {
+  border-color: #000;
+}
+
+
+.category input:checked ~ * {
+  pointer-events: none;
+}
+
+.category:has(input:checked) {
+  border: 2px solid #000;
+  background: #f7f7f7;
+}
+
+
+</style>
+  <div class="row">
+    <div class="col-9 offset-1">
+      <br /> <br />
+      <h3>Create a New Listing</h3>
+
+      <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input name="listing[title]" placeholder="Add a catchy title" class="form-control" type="text" required/>
+          <div class="valid-feedback">Title looks good!</div>
+        </div>
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea name="listing[description]" class="form-control" required></textarea>
+          <div class="invalid-feedback">Please enter short discription</div>
+        </div>
+        <!-- <div class="mb-3">
+          <label for="image" class="form-label">Image</label>
+          <input name="listing[image]" class="form-control" placeholder="enter image URL/Link" type="text" required/>
+        </div> -->
+        <div class="mb-3">
+          <label for="image" class="form-label">Upload Listing Image</label>
+          <input name="listing[image]" class="form-control" type="file" required/>
+        </div>
+        <div class="row">
+          <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">Price</label>
+            <input name="listing[price]" class="form-control" placeholder="1200" required/>
+            <div class="invalid-feedback">Price should be valid</div>
+          </div>
+          <div class="mb-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input name="listing[country]" class="form-control" placeholder="India" type="text" required/>
+            <div class="invalid-feedback">Country name should be valid</div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="location" class="form-label">Location</label>
+          <input name="listing[location]" placeholder="Jaipur, Rajasthan" class="form-control" type="text" required/>
+          
+        </div>
+<div class="mb-4">
+  <label class="form-label">Category</label>
+
+  <div class="category-grid">
+    <label class="category">
+      <input type="checkbox" name="listing[category][]" value="Rooms">
+      <span class="icon">🛏</span>
+      <span class="text">Rooms</span>
+    </label>
+
+    <label class="category">
+      <input type="checkbox" name="listing[category][]" value="Iconic Cities">
+      <span class="icon">🏙</span>
+      <span class="text">Iconic Cities</span>
+    </label>
+
+    <label class="category">
+      <input type="checkbox" name="listing[category][]" value="Mountains">
+      <span class="icon">⛰</span>
+      <span class="text">Mountains</span>
+    </label>
+
+    <label class="category">
+      <input type="checkbox" name="listing[category][]" value="Castles">
+      <span class="icon">🏰</span>
+      <span class="text">Castles</span>
+    </label>
+
+    <label class="category">
+      <input type="checkbox" name="listing[category][]" value="Amazing Pools">
+      <span class="icon">🏊</span>
+      <span class="text">Amazing Pools</span>
+    </label>
+
+    <label class="category">
+      <input type="checkbox" name="listing[category][]" value="Camping">
+      <span class="icon">🏕</span>
+      <span class="text">Camping</span>
+    </label>
+
+    <label class="category">
+      <input type="checkbox" name="listing[category][]" value="Farms">
+      <span class="icon">🐄</span>
+      <span class="text">Farms</span>
+    </label>
+
+    <label class="category">
+      <input type="checkbox" name="listing[category][]" value="Arctic">
+      <span class="icon">❄</span>
+      <span class="text">Arctic</span>
+    </label>
+
+    <label class="category">
+      <input type="checkbox" name="listing[category][]" value="Domes">
+      <span class="icon">🏠</span>
+      <span class="text">Domes</span>
+    </label>
+
+    <label class="category">
+      <input type="checkbox" name="listing[category][]" value="Boats">
+      <span class="icon">🚤</span>
+      <span class="text">Boats</span>
+    </label>
+
+  </div>
+</div>
+        <br /> <br />
+        <button class="btn btn-dark add-btn">Add</button>
+        <br /> <br />
+      </form>
+    </div>
+  </div>
