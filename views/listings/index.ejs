@@ -33,20 +33,20 @@
       align-items: center;
     }
     .filter.active {
-  opacity: 1;
-  border-bottom: 2px solid black;
-}
+      opacity: 1;
+      border-bottom: 2px solid black;
+    }
 
-.filter {
-  opacity: 0.6;
-  cursor: pointer;
-}
+    .filter {
+      opacity: 0.6;
+      cursor: pointer;
+    }
 
-.filter:hover {
-  opacity: 1;
-}
+    .filter:hover {
+     opacity: 1;
+    }
 
-   </style>
+</style>
     <div id="filters">
       <div class="filter" data-filter="Trending">
         <div><i class="fa-solid fa-fire"></i></div>
@@ -121,3 +121,15 @@
       </a>
      <% } %>
     </div>
+
+    <script>
+      let taxSwitch = document.getElementById("switchCheckDefault"); 
+      taxSwitch.addEventListener("click", ()=>{ 
+        let taxInfo = document.getElementsByClassName("tax-info") 
+        for(info of taxInfo){ 
+          if(info.style.display != "inline")
+          { info.style.display = "inline"; }
+          else{ info.style.display = "none"; } 
+        }   
+      })
+    </script>
